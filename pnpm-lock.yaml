@@ -231,7 +231,7 @@ importers:
         version: 8.24.10(supports-color@8.1.1)
       openai:
         specifier: ^6.29.0
-        version: 6.49.0(ws@8.22.2)
+        version: 6.49.0(ws@8.23.1)
     devDependencies:
       '@eslint/js':
         specifier: ^9.14.0
@@ -5840,8 +5840,8 @@ packages:
     resolution: {integrity: sha512-+QU2zd6OTD8XWIJCbffaiQeH9U73qIqafo1x6V1snCWYGJf6cVE0cDR4D8xRzcEnfI21IFrUPzPGtcPf8AC+Rw==}
     engines: {node: ^14.17.0 || ^16.13.0 || >=18.0.0}
 
-  ws@8.22.2:
-    resolution: {integrity: sha512-/rEZ2ejown2N5gxVTHUu9bVVC7ttu0/Tgzf5hbTOixR3Fs7mbbXgn2DbdbcKgJOmpQMtrIUWivtYuVMnp/W/yA==}
+  ws@8.23.1:
+    resolution: {integrity: sha512-1rzWDSN0NOi3tpwgHsQExjWRoKUGtjCkJ2gZRaaRtzhYLboMytOI9pj9PU7yCgY37auqdd4OyLofZDbkeuZmPA==}
     engines: {node: '>=10.0.0'}
     peerDependencies:
       bufferutil: ^4.0.1
@@ -6444,7 +6444,7 @@ snapshots:
       google-auth-library: 10.9.1(supports-color@8.1.1)
       p-retry: 4.6.2
       protobufjs: 7.6.6
-      ws: 8.22.2
+      ws: 8.23.1
     transitivePeerDependencies:
       - bufferutil
       - supports-color
@@ -10932,9 +10932,9 @@ snapshots:
     dependencies:
       which-pm-runs: 1.1.0
 
-  openai@6.49.0(ws@8.22.2):
+  openai@6.49.0(ws@8.23.1):
     optionalDependencies:
-      ws: 8.22.2
+      ws: 8.23.1
 
   opencollective-postinstall@2.0.3: {}
 
@@ -12286,7 +12286,7 @@ snapshots:
       imurmurhash: 0.1.4
       signal-exit: 4.1.0
 
-  ws@8.22.2: {}
+  ws@8.23.1: {}
 
   xml-naming@0.3.0: {}
 
