@@ -6,6 +6,8 @@ name: "CodeQL Advanced (retired)"
 on:
   workflow_dispatch:
 
+permissions: {}
+
 jobs:
   retired:
     name: Retired
