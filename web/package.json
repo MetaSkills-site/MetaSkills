@@ -38,7 +38,7 @@
     "mathlive": "^0.110.0",
     "pdfjs-dist": "^6.5.438",
     "radix-ui": "^1.4.2",
-    "react": "^18.3.1",
+    "react": "^19.3.1",
     "react-chartjs-2": "^5.3.1",
     "react-confetti": "^6.4.0",
     "react-dom": "^18.3.1",
@@ -62,7 +62,7 @@
   "devDependencies": {
     "@eslint/js": "^9.27.0",
     "@types/node": "^24.1.0",
-    "@types/react": "^19.1.2",
+    "@types/react": "^19.3.3",
     "@types/react-dom": "^19.1.2",
     "@types/three": "^0.183.1",
     "@vitejs/plugin-react": "^4.4.1",
