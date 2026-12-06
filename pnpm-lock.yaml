@@ -227,8 +227,8 @@ importers:
         specifier: ^15.1.0
         version: 15.2.0
       mongoose:
-        specifier: ^8.16.1
-        version: 8.24.8(supports-color@8.1.1)
+        specifier: ^8.24.10
+        version: 8.24.10(supports-color@8.1.1)
       openai:
         specifier: ^6.29.0
         version: 6.49.0(ws@8.22.2)
@@ -4577,8 +4577,8 @@ packages:
       socks:
         optional: true
 
-  mongoose@8.24.8:
-    resolution: {integrity: sha512-p6g/mvvW2PJlC3lgzQJ7PECArfaOTKWJVG/KHf67WYU3MvJ72ZWdv5u7syFRe881IjALMZpKwffNE97G10HTzg==}
+  mongoose@8.24.10:
+    resolution: {integrity: sha512-mvIBeudAZjSXteYMl66KA/2SJoTPAYqkkFLiZK5mzrquNDbDwmtvnK9azSRXKz0TWcCcc5ATG6WiOU0qsp2xNw==}
     engines: {node: '>=16.20.1'}
 
   motion-dom@12.43.0:
@@ -10766,7 +10766,7 @@ snapshots:
       bson: 7.3.4
       mongodb-connection-string-url: 7.0.2
 
-  mongoose@8.24.8(supports-color@8.1.1):
+  mongoose@8.24.10(supports-color@8.1.1):
     dependencies:
       bson: 6.10.4
       kareem: 2.6.3
