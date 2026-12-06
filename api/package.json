@@ -31,7 +31,7 @@
     "googleapis": "^170.1.0",
     "jsonwebtoken": "^9.0.2",
     "mathjs": "^15.1.0",
-    "mongoose": "^8.24.10",
+    "mongoose": "^9.13.2",
     "openai": "^6.29.0"
   },
   "devDependencies": {
