@@ -232,8 +232,8 @@ importers:
         specifier: ^8.24.10
         version: 8.24.10(supports-color@8.1.1)
       openai:
-        specifier: ^6.29.0
-        version: 6.49.0(ws@8.23.1)
+        specifier: ^7.69.0
+        version: 7.69.0(google-auth-library@10.9.1(supports-color@8.1.1))(ws@8.23.1)
     devDependencies:
       '@eslint/js':
         specifier: ^9.14.0
@@ -4727,12 +4727,15 @@ packages:
     resolution: {integrity: sha512-uxyNYDsCh5YIJ780G7hC5OHjVUr9reHsbZNMM80L9tZlTpb3hUzb36KXgW4ZUGtJKQnGA3xegmWg1BxhWV0jJA==}
     hasBin: true
 
-  openai@6.49.0:
-    resolution: {integrity: sha512-aYCc0C6L864eR6WSYIwQGyXriw/nIyZx0ObvhzOEVuk0zoBDpynjSbrionWI7q65B5H8jJX0DXR9snEzM6bfPg==}
+  openai@7.69.0:
+    resolution: {integrity: sha512-zFuA6A69+xt/V+y2GKjDjT8hIX4Rtlem+uWvVoQQnbaUwOpWqh8dVwzF+P15ca4uG7mo73jCiSMkWEx1c2lYsg==}
+    engines: {node: '>=22.0.0'}
     peerDependencies:
       '@aws-sdk/credential-provider-node': '>=3.972.0 <4'
       '@smithy/hash-node': '>=4.3.0 <5'
       '@smithy/signature-v4': '>=5.4.0 <6'
+      google-auth-library: '>=9.15.1 <12'
+      undici: '>=5 <9'
       ws: ^8.23.0
       zod: ^3.25 || ^4.0
     peerDependenciesMeta:
@@ -4741,6 +4744,10 @@ packages:
       '@smithy/hash-node':
         optional: true
       '@smithy/signature-v4':
+        optional: true
+      google-auth-library:
+        optional: true
+      undici:
         optional: true
       ws:
         optional: true
@@ -10934,8 +10941,9 @@ snapshots:
     dependencies:
       which-pm-runs: 1.1.0
 
-  openai@6.49.0(ws@8.23.1):
+  openai@7.69.0(google-auth-library@10.9.1(supports-color@8.1.1))(ws@8.23.1):
     optionalDependencies:
+      google-auth-library: 10.9.1(supports-color@8.1.1)
       ws: 8.23.1
 
   opencollective-postinstall@2.0.3: {}
