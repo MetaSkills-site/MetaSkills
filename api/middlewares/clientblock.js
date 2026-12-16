@@ -5,6 +5,61 @@
  */
 
 /**
+ * @desc    Normalizes an origin or URL string to `protocol//hostname[:port]`
+ * @param   {string} rawValue - Raw origin, referer, or configured URL
+ * @param   {boolean} [allowMissingProtocol=false] - Whether to default to https:// when protocol is omitted
+ * @returns {string} Normalized origin string, or empty string if invalid
+ */
+const normalizeOrigin = (rawValue, allowMissingProtocol = false) => {
+  if (!rawValue || typeof rawValue !== "string") return "";
+  const trimmed = rawValue.trim();
+  if (!trimmed || trimmed === "*") return "";
+
+  try {
+    const candidate =
+      allowMissingProtocol && !trimmed.includes("://")
+        ? `https://${trimmed}`
+        : trimmed;
+    const url = new URL(candidate);
+    if (url.protocol !== "http:" && url.protocol !== "https:") return "";
+    return `${url.protocol}//${url.hostname}${url.port ? `:${url.port}` : ""}`;
+  } catch {
+    return "";
+  }
+};
+
+/**
+ * @desc    Builds the set of allowed origins from environment variables (and localhost in non-production)
+ * @returns {Set<string>} Set of normalized allowed origin strings
+ */
+export const getAllowedOrigins = () => {
+  const allowedOrigins = new Set();
+
+  if (process.env.NODE_ENV !== "production") {
+    allowedOrigins.add("http://localhost:5173");
+  }
+
+  if (process.env.FRONTEND_URL) {
+    const feOrigin = normalizeOrigin(process.env.FRONTEND_URL, true);
+    if (feOrigin) {
+      allowedOrigins.add(feOrigin);
+    }
+  }
+
+  if (process.env.CORS_ORIGIN) {
+    const customOrigins = process.env.CORS_ORIGIN.split(",")
+      .map((item) => normalizeOrigin(item, true))
+      .filter(Boolean);
+
+    for (const itemOrigin of customOrigins) {
+      allowedOrigins.add(itemOrigin);
+    }
+  }
+
+  return allowedOrigins;
+};
+
+/**
  * @desc    Parses the origin and sets appropriate CORS headers if the origin is allowed
  * @param   {Object} req - Express request object
  * @param   {Object} res - Express response object
@@ -15,63 +70,9 @@ export const setCorsHeaders = (req, res) => {
   if (res.locals && res.locals.corsApplied) return res.locals.corsAllowed;
 
   const rawOrigin = req.headers.origin || req.headers.referer || "";
-  let origin;
-
-  try {
-    const url = new URL(rawOrigin);
-    origin = `${url.protocol}//${url.hostname}${url.port ? `:${url.port}` : ""}`;
-  } catch {
-    origin = "";
-  }
-
-  // Allow list: strictly check origin
-  const allowedOrigins = [
-    /^http:\/\/localhost:5173$/,
-    /^https:\/\/([a-zA-Z0-9-]+\.)*metaskills\.site$/,
-    /^https:\/\/([a-zA-Z0-9-]+\.)*hf\.space$/,
-    /^https:\/\/([a-zA-Z0-9-]+\.)*vercel\.app$/,
-  ];
-
-  if (process.env.FRONTEND_URL) {
-    // Add the exact FRONTEND_URL to the allow list
-    try {
-      const feUrl = new URL(process.env.FRONTEND_URL);
-      const feOrigin = `${feUrl.protocol}//${feUrl.hostname}${feUrl.port ? `:${feUrl.port}` : ""}`;
-      allowedOrigins.push(
-        new RegExp(`^${feOrigin.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}$`),
-      );
-    } catch {
-      // ignore invalid URL
-    }
-  }
-
-  if (process.env.CORS_ORIGIN) {
-    const customOrigins = process.env.CORS_ORIGIN.split(",")
-      .map((item) => item.trim())
-      .filter(Boolean);
-
-    for (const item of customOrigins) {
-      if (item === "*") {
-        allowedOrigins.push(/.*/);
-        continue;
-      }
-      try {
-        const itemUrl = new URL(
-          item.includes("://") ? item : `https://${item}`,
-        );
-        const itemOrigin = `${itemUrl.protocol}//${itemUrl.hostname}${itemUrl.port ? `:${itemUrl.port}` : ""}`;
-        allowedOrigins.push(
-          new RegExp(`^${itemOrigin.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}$`),
-        );
-      } catch {
-        allowedOrigins.push(
-          new RegExp(`^${item.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}$`),
-        );
-      }
-    }
-  }
-
-  const isAllowed = allowedOrigins.some((regex) => regex.test(origin));
+  const origin = normalizeOrigin(rawOrigin);
+  const allowedOrigins = getAllowedOrigins();
+  const isAllowed = Boolean(origin) && allowedOrigins.has(origin);
 
   // CORS headers for all responses
   // Reflect origin with credentials ONLY when origin is explicitly allowed

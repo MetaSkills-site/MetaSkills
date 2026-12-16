@@ -52,7 +52,7 @@ cp .env.example .env
 | `NODE_ENV` | Backend (`api`) | Yes | `development` | Runtime environment (`development` \| `production` \| `test`). |
 | `MONGODB_URI` | Backend (`api`) | Yes | `mongodb+srv://<user>:<password>@cluster.mongodb.net/metaskills` | MongoDB connection URI. Can point to a local instance (`mongodb://127.0.0.1:27017/metaskills`) or MongoDB Atlas. |
 | `JWT_SECRET` | Backend (`api`) | Yes | `your_jwt_signing_secret_here` | Secret key used to sign and verify user JWT authentication cookies. Generate via `openssl rand -hex 32`. |
-| `CORS_ORIGIN` | Backend (`api`) | No | `http://localhost:5173,https://metaskills.site` | Comma-separated list of allowed origins. Local dev automatically includes localhost ports. |
+| `CORS_ORIGIN` | Backend (`api`) | No | `http://localhost:5173,https://metaskills.site` | Comma-separated list of allowed origins. Non-production environments automatically include `http://localhost:5173`. |
 | `GOOGLE_CLIENT_ID` | Backend (`api`) | Yes | `your_google_oauth_client_id.apps.googleusercontent.com` | Google OAuth 2.0 Client ID for backend token verification. Obtain from [Google Cloud Console](https://console.cloud.google.com/apis/credentials). |
 | `GOOGLE_CLIENT_SECRET` | Backend (`api`) | Yes | `your_google_oauth_client_secret` | Google OAuth 2.0 Client Secret paired with the client ID above. |
 | `GEMINI_API_KEY` | Backend (`api`) | Yes | `your_gemini_api_key` | Google Gemini API key for question generation and explanations. Obtain from [Google AI Studio](https://aistudio.google.com/). |

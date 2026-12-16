@@ -3,6 +3,7 @@
  * @description Express application configuration, setting up middleware, routes, and error handling.
  * @architecture Serves as the main HTTP pipeline router for the backend system.
  */
+import "./config/env.js";
 import express from "express";
 import connectDB, {
   checkDatabaseHealth,
