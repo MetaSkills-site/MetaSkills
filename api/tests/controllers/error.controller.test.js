@@ -63,9 +63,8 @@ describe("Error Controller", () => {
     app = express();
     app.use(express.json());
 
-    const { errorReportLimiter } = await import(
-      "../../middlewares/rateLimiters.js"
-    );
+    const { errorReportLimiter } =
+      await import("../../middlewares/rateLimiters.js");
     app.use(errorReportLimiter);
 
     // Use mock middleware

@@ -241,12 +241,10 @@ describe("Notification Controller", () => {
           seenBy: [userId],
         });
 
-        const res = await request(app)
-          .delete("/api/notifications")
-          .send({
-            notificationId: doc.data[0]._id.toString(),
-            clearSeen: false,
-          });
+        const res = await request(app).delete("/api/notifications").send({
+          notificationId: doc.data[0]._id.toString(),
+          clearSeen: false,
+        });
 
         expect(res.status).toBe(200);
 
@@ -262,12 +260,10 @@ describe("Notification Controller", () => {
           seenBy: [userId],
         });
 
-        const res = await request(app)
-          .delete("/api/notifications")
-          .send({
-            notificationId: doc.data[0]._id.toString(),
-            clearSeen: true,
-          });
+        const res = await request(app).delete("/api/notifications").send({
+          notificationId: doc.data[0]._id.toString(),
+          clearSeen: true,
+        });
 
         expect(res.status).toBe(200);
 

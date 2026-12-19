@@ -108,19 +108,15 @@ describe("GenAI Controller", () => {
           }),
         }),
       });
-      jest
-        .spyOn(Vocabulary, "findOne")
-        .mockResolvedValue({
-          _id: new mongoose.Types.ObjectId(),
-          word: "TestWord",
-          definition: "A mocked definition",
-        });
-      jest
-        .spyOn(VocabProgress, "findOne")
-        .mockResolvedValue({
-          box: 2,
-          lastSentenceTestedAt: new Date(Date.now() - 10 * 24 * 60 * 60 * 1000),
-        });
+      jest.spyOn(Vocabulary, "findOne").mockResolvedValue({
+        _id: new mongoose.Types.ObjectId(),
+        word: "TestWord",
+        definition: "A mocked definition",
+      });
+      jest.spyOn(VocabProgress, "findOne").mockResolvedValue({
+        box: 2,
+        lastSentenceTestedAt: new Date(Date.now() - 10 * 24 * 60 * 60 * 1000),
+      });
       jest.spyOn(VocabProgress, "findOneAndUpdate").mockResolvedValue({});
       jest.spyOn(User, "adjustCarrots").mockResolvedValue({ carrots: 50 });
     });

@@ -41,9 +41,8 @@ describe("Admin Analytics Controller", () => {
     app = express();
     app.use(express.json());
 
-    const { adminAnalyticsLimiter } = await import(
-      "../../middlewares/rateLimiters.js"
-    );
+    const { adminAnalyticsLimiter } =
+      await import("../../middlewares/rateLimiters.js");
     app.use(adminAnalyticsLimiter);
 
     const auth = await import("../../middlewares/authMiddleware.js");
@@ -112,22 +111,18 @@ describe("Admin Analytics Controller", () => {
     });
 
     it("should handle error in getMisfitQuestions", async () => {
-      jest
-        .spyOn(Responses, "find")
-        .mockReturnValue({
-          lean: jest.fn().mockRejectedValue(new Error("DB Error")),
-        });
+      jest.spyOn(Responses, "find").mockReturnValue({
+        lean: jest.fn().mockRejectedValue(new Error("DB Error")),
+      });
       const res = await request(app).get("/api/admin/analytics/misfits");
       expect(res.status).toBe(500);
       expect(res.body.success).toBe(false);
     });
 
     it("should handle error in getChallengingModules", async () => {
-      jest
-        .spyOn(Responses, "find")
-        .mockReturnValue({
-          lean: jest.fn().mockRejectedValue(new Error("DB Error")),
-        });
+      jest.spyOn(Responses, "find").mockReturnValue({
+        lean: jest.fn().mockRejectedValue(new Error("DB Error")),
+      });
       const res = await request(app).get(
         "/api/admin/analytics/challenging-modules",
       );
@@ -136,11 +131,9 @@ describe("Admin Analytics Controller", () => {
     });
 
     it("should handle error in getFormatEffectiveness", async () => {
-      jest
-        .spyOn(Responses, "find")
-        .mockReturnValue({
-          lean: jest.fn().mockRejectedValue(new Error("DB Error")),
-        });
+      jest.spyOn(Responses, "find").mockReturnValue({
+        lean: jest.fn().mockRejectedValue(new Error("DB Error")),
+      });
       const res = await request(app).get(
         "/api/admin/analytics/format-effectiveness",
       );
@@ -149,11 +142,9 @@ describe("Admin Analytics Controller", () => {
     });
 
     it("should handle error in getGradeCompetency", async () => {
-      jest
-        .spyOn(Responses, "find")
-        .mockReturnValue({
-          lean: jest.fn().mockRejectedValue(new Error("DB Error")),
-        });
+      jest.spyOn(Responses, "find").mockReturnValue({
+        lean: jest.fn().mockRejectedValue(new Error("DB Error")),
+      });
       const res = await request(app).get(
         "/api/admin/analytics/grade-competency",
       );
@@ -162,11 +153,9 @@ describe("Admin Analytics Controller", () => {
     });
 
     it("should handle error in getSpeedVsComprehension", async () => {
-      jest
-        .spyOn(Responses, "find")
-        .mockReturnValue({
-          lean: jest.fn().mockRejectedValue(new Error("DB Error")),
-        });
+      jest.spyOn(Responses, "find").mockReturnValue({
+        lean: jest.fn().mockRejectedValue(new Error("DB Error")),
+      });
       const res = await request(app).get(
         "/api/admin/analytics/speed-vs-comprehension",
       );
